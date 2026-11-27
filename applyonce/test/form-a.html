@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Test application A</title>
+<style>body{font:14px system-ui;max-width:640px;margin:24px auto;padding:0 16px} .f{margin:12px 0} label{display:block}</style>
+</head>
+<body>
+<h1>Acme Corp — Software Engineer</h1>
+<form id="app" onsubmit="event.preventDefault()">
+  <div class="f"><label for="fn">First Name *</label><input id="fn" name="first_name"></div>
+  <div class="f"><label for="ln">Last Name *</label><input id="ln" name="last_name"></div>
+  <div class="f"><label>Email <input type="email" name="email"></label></div>
+  <div class="f"><span id="ph-l">Phone number</span><input aria-labelledby="ph-l" type="tel" name="phone"></div>
+  <div class="f"><div class="label">LinkedIn Profile</div><div><input name="urls[LinkedIn]"></div></div>
+
+  <fieldset class="f"><legend>Are you legally authorized to work in the United States?</legend>
+    <label><input type="radio" name="auth" value="1"> Yes</label>
+    <label><input type="radio" name="auth" value="0"> No</label>
+  </fieldset>
+
+  <div class="f"><div class="q">Will you now or in the future require visa sponsorship?</div>
+    <div><label><input type="radio" name="spons" value="y"> Yes</label><label><input type="radio" name="spons" value="n"> No</label></div>
+  </div>
+
+  <div class="f"><label for="gov">Have you ever worked for the U.S. government?</label>
+    <select id="gov"><option value="">Select...</option><option>Yes</option><option>No</option></select></div>
+
+  <div class="f"><label for="ssn">Social Security Number</label><input id="ssn" name="ssn"></div>
+
+  <div class="f"><label for="why">Why do you want to work at Acme?</label><textarea id="why"></textarea></div>
+
+  <div class="f"><label for="c1">Company</label><input id="c1"></div>
+  <div class="f"><label for="c2">Company</label><input id="c2"></div>
+
+  <div class="f"><label><input type="checkbox" name="terms"> I agree to the privacy policy</label></div>
+
+  <button type="submit">Submit application</button>
+</form>
+<script src="chrome-shim.js"></script>
+<script src="../fields.js"></script>
+<script src="../smarts.js"></script>
+<script src="../background.js"></script>
+<script src="../content.js"></script>
+</body>
+</html>

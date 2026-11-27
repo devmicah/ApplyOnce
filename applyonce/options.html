@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApplyOnce: your answers</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <svg class="mark" width="48" height="48" viewBox="0 0 34 34" aria-hidden="true">
+        <rect class="copy" x="7" y="7" width="26" height="26" rx="7"/>
+        <rect class="original" x="1" y="1" width="26" height="26" rx="7"/>
+        <path class="tick" d="M8 14.5l4.5 4.5L20.5 10" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>Your answers</h1>
+        <p class="muted">Kept on this computer only. Changes save as you type.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="sec-head">
+        <h2>Resume</h2>
+        <p>Attached to "Resume / CV" upload fields, and read to answer history questions.</p>
+      </div>
+      <div class="sec-body">
+        <div class="resume">
+          <div id="resumeInfo">No resume yet.</div>
+          <div class="actions">
+            <button id="resumeUpload" class="primary">Upload resume</button>
+            <button id="resumeRemove" hidden>Remove</button>
+            <input type="file" id="resumeFile" accept=".pdf,.doc,.docx,.rtf,.txt,.odt" hidden>
+          </div>
+        </div>
+        <p class="muted">PDF or Word (.docx), up to 5 MB. Read on this computer, never uploaded.</p>
+      </div>
+    </section>
+
+    <section id="detailsSection" hidden>
+      <div class="sec-head">
+        <h2>From your resume</h2>
+        <p>Fix anything misread. Applications use what you see here.</p>
+      </div>
+      <div class="sec-body">
+        <p id="detailsStatus" class="muted"></p>
+        <h3>Work experience</h3>
+        <div id="jobs"></div>
+        <button id="addJob">Add a job</button>
+        <h3>Education</h3>
+        <div id="schools"></div>
+        <button id="addSchool">Add a school</button>
+        <h3>Skills</h3>
+        <textarea id="skills" rows="3" placeholder="Separate with commas, like Python, SQL, Figma"></textarea>
+        <div class="actions" style="margin-top:16px"><button id="reread" class="link">Re-read resume file</button></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Profile</h2>
+        <p>The basics every form asks for. Blank fields are filled from your resume.</p>
+      </div>
+      <div class="sec-body">
+        <div id="profile" class="grid"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2 id="answersTitle">Learned answers</h2>
+        <p>Saved each time you submit an application. Reused for any wording of the same question.</p>
+      </div>
+      <div class="sec-body">
+        <div class="toolbar"><input id="search" placeholder="Search questions or answers"></div>
+        <div id="answers"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Backup</h2>
+        <p>Move your answers to another computer.</p>
+      </div>
+      <div class="sec-body">
+        <div class="actions">
+          <button id="export">Export to file</button>
+          <button id="import">Import from file</button>
+          <input type="file" id="importFile" accept="application/json" hidden>
+          <button id="wipe" class="danger">Delete everything</button>
+        </div>
+        <p id="backupMsg" class="muted" style="margin-top:12px"></p>
+      </div>
+    </section>
+  </main>
+  <script src="fields.js"></script>
+  <script src="resume.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

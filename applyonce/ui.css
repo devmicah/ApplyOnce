@@ -1,0 +1,241 @@
+/* ApplyOnce — "carbon copy" look.
+   One idea: you fill a form once, ApplyOnce makes the copies. The only bold
+   device is the offset carbon impression (logo, Fill button, in-page notice);
+   everything else is quiet paper-form structure: ruled fields, inked entries. */
+
+:root {
+  --paper: #fbfbfd;
+  --sheet: #ffffff;
+  --ink: #1d2660;          /* text: carbon-paper blue-black */
+  --ink-soft: #5b6390;
+  --rule: #e1e4f0;         /* form lines */
+  --carbon: #3651d4;       /* actions, filled fields */
+  --on-carbon: #ffffff;
+  --copy: #c3cdff;         /* the duplicate impression */
+  --copy-wash: #eef1ff;
+  --check: #b7790f;        /* "please check" — dashed amber */
+  --check-wash: #fff5df;
+  --ok: #1e7148;
+  --ok-wash: #e7f5ec;
+  --err: #b42318;
+  --err-wash: #fdeceb;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121630;
+    --sheet: #181d3c;
+    --ink: #e8ebff;
+    --ink-soft: #9ea7d8;
+    --rule: #2c3366;
+    --carbon: #8fa3ff;
+    --on-carbon: #10142e;
+    --copy: #333f86;
+    --copy-wash: #1e2550;
+    --check: #f2bd52;
+    --check-wash: #392c10;
+    --ok: #82e2ad;
+    --ok-wash: #11301f;
+    --err: #ff9d93;
+    --err-wash: #3b1714;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: 26px; line-height: 1.15; }
+h2 { font-size: 17px; line-height: 1.3; }
+h3 { font-size: 15px; margin: 26px 0 12px; }
+p { margin: 0; }
+.muted { color: var(--ink-soft); font-size: 13px; }
+a { color: var(--carbon); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- the mark ---------- */
+.mark { flex: none; display: block; }
+.mark .copy { fill: var(--copy); }
+.mark .original { fill: var(--carbon); }
+.mark .tick { stroke: var(--on-carbon); }
+
+/* ---------- buttons ---------- */
+button {
+  font: inherit; font-weight: 600; font-size: 14px;
+  color: var(--ink); background: transparent;
+  border: 1.5px solid var(--rule); border-radius: 10px;
+  padding: 8px 14px; cursor: pointer;
+}
+button:hover { border-color: var(--carbon); }
+button:disabled { opacity: .55; cursor: progress; }
+button.primary { background: var(--carbon); border-color: var(--carbon); color: var(--on-carbon); }
+button.link { border: 0; padding: 4px 0; color: var(--carbon); text-decoration: underline; text-underline-offset: 3px; }
+button.link:hover { text-decoration-thickness: 2px; }
+button.danger { color: var(--err); }
+button.danger:hover { border-color: var(--err); }
+
+/* The stamp: the one bold thing. Pressing it presses the original onto its copy. */
+.stamp {
+  display: block; width: 100%;
+  font-size: 17px; font-weight: 700; padding: 14px 16px;
+  color: var(--on-carbon); background: var(--carbon);
+  border: 2px solid var(--carbon); border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--copy);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.stamp:hover { border-color: var(--carbon); }
+.stamp:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--copy); }
+.stamp:disabled { opacity: 1; box-shadow: 2px 2px 0 var(--copy); transform: translate(3px, 3px); }
+
+/* ---------- form fields: lines on paper ---------- */
+input:not([type=checkbox]):not([type=file]), select {
+  font: inherit; font-size: 15px; color: var(--ink);
+  width: 100%; padding: 6px 2px 5px;
+  background: transparent;
+  border: 0; border-bottom: 1.5px solid var(--rule); border-radius: 0;
+}
+input:not([type=checkbox]):not([type=file]):focus, select:focus {
+  outline: none; border-bottom-color: var(--carbon); background: var(--copy-wash);
+}
+input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: .7; }
+textarea {
+  font: inherit; font-size: 14px; line-height: 1.55; color: var(--ink);
+  width: 100%; padding: 8px 10px; resize: vertical;
+  background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 10px;
+}
+textarea:focus { outline: none; border-color: var(--carbon); }
+
+/* Switch */
+.toggle { display: flex; gap: 10px; align-items: center; cursor: pointer; font-size: 13px; }
+.toggle input {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none;
+  width: 34px; height: 20px; border-radius: 20px; position: relative;
+  background: var(--rule); cursor: pointer; transition: background .15s ease;
+}
+.toggle input::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--sheet); transition: transform .15s ease;
+}
+.toggle input:checked { background: var(--carbon); }
+.toggle input:checked::after { transform: translateX(14px); background: var(--on-carbon); }
+.toggle input:focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; }
+
+/* Status slip */
+.status { font-size: 13px; padding: 10px 12px; border-left: 3px solid var(--rule); background: var(--sheet); border-radius: 0 8px 8px 0; }
+.status.ok { border-left-color: var(--carbon); background: var(--copy-wash); }
+.status.err { border-left-color: var(--err); background: var(--err-wash); color: var(--err); }
+
+/* The three dots. Each dot is drawn like the outline it stands for on the page:
+   solid blue = filled from your answers, dashed amber = worked out, hollow = yours to answer. */
+.tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 2px; }
+.stat { display: flex; flex-direction: column; gap: 2px; padding: 2px 12px 0; border-left: 1.5px solid var(--rule); }
+.stat:first-child { padding-left: 0; border-left: 0; }
+.stat b { font-size: 30px; line-height: 1.05; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.stat span:last-child { font-size: 12px; line-height: 1.3; color: var(--ink-soft); white-space: nowrap; }
+.stat #leftLabel { white-space: normal; }
+.dot { width: 12px; height: 12px; border-radius: 50%; margin-bottom: 6px; box-sizing: border-box; }
+.dot.direct { background: var(--carbon); }
+.dot.context { background: var(--check-wash); border: 2px dashed var(--check); }
+.dot.left { border: 2px solid var(--ink); }
+.jump { width: 100%; padding: 10px 14px; border-color: var(--ink); }
+.jump:hover { background: var(--copy-wash); border-color: var(--carbon); }
+
+/* ======================================================================
+   Popup
+   ====================================================================== */
+.popup { width: 336px; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand h1 { font-size: 18px; }
+.popup .stamp { margin: 4px 0 2px; }
+/* Bottom bar: the remember switch, then small tools */
+.popup .bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  border-top: 1.5px solid var(--rule); padding-top: 12px;
+}
+.tools { display: flex; gap: 0; flex: none; }
+.bar .toggle span { white-space: nowrap; }
+button.icon {
+  display: grid; place-items: center; width: 30px; height: 30px; padding: 0;
+  border: 0; border-radius: 8px; color: var(--ink-soft);
+}
+button.icon:hover, button.icon[aria-expanded=true] { background: var(--copy-wash); color: var(--carbon); }
+button.icon svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+button.icon svg .fill { fill: currentColor; }
+
+/* "How it works" slip */
+.info {
+  display: flex; flex-direction: column; gap: 8px;
+  font-size: 12.5px; line-height: 1.5; color: var(--ink);
+  padding: 12px 14px; background: var(--sheet);
+  border: 1.5px solid var(--rule); border-radius: 12px;
+}
+.info b { font-weight: 700; }
+.info .muted { font-size: 12px; padding-top: 2px; }
+
+/* ======================================================================
+   Manage page: a form with labelled sections down the left
+   ====================================================================== */
+.page { max-width: 940px; margin: 0 auto; padding: 44px 24px 80px; }
+.page > header { display: flex; gap: 18px; align-items: center; margin-bottom: 36px; }
+.page > header .muted { font-size: 14px; margin-top: 4px; }
+
+.page section {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px;
+  padding: 30px 0; border-top: 1.5px solid var(--rule);
+}
+.sec-head p { margin-top: 6px; font-size: 13px; color: var(--ink-soft); max-width: 26ch; }
+.sec-body { min-width: 0; }
+.sec-body > p.muted { margin-top: 12px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.empty { color: var(--ink-soft); font-size: 14px; padding: 6px 0 14px; }
+
+/* Resume slip */
+.resume { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  padding: 14px 16px; background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 12px; }
+#resumeInfo { font-size: 15px; color: var(--ink); font-weight: 600; }
+#detailsStatus { margin-bottom: 4px; max-width: 64ch; }
+
+/* Labelled fields (profile + entries) */
+.grid, .card { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px 22px; }
+.grid label, .card label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.card label.wide { grid-column: 1 / -1; }
+.card label.wide textarea { margin-top: 4px; }
+.card label.check { flex-direction: row; align-items: center; gap: 8px; align-self: end; padding-bottom: 6px; color: var(--ink); font-size: 13px; }
+.card label.check input { width: 16px; height: 16px; accent-color: var(--carbon); }
+
+/* A job or school entry: inked down the left like a filled-in form block */
+.card { padding: 4px 0 4px 18px; margin-bottom: 26px; border-left: 3px solid var(--carbon); }
+.card .remove { justify-self: start; border: 0; padding: 2px 0; font-size: 13px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.card .remove:hover { color: var(--err); }
+#addJob, #addSchool { margin-bottom: 6px; }
+
+/* Learned answers: question on the left, answer on the line */
+.toolbar { margin-bottom: 10px; }
+.toolbar input { font-size: 15px; }
+.row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 18px; align-items: end; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.row .q { font-size: 14px; font-weight: 600; }
+.row .meta { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.row button { border: 0; padding: 4px 0; font-size: 13px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.row button:hover { color: var(--err); }
+
+@media (max-width: 720px) {
+  .page { padding: 28px 16px 60px; }
+  .page section { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
+  .sec-head p { max-width: none; }
+  .row { grid-template-columns: 1fr auto; }
+  .row .val { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

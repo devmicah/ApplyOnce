@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Build output (rebuild with the command in README.md)
+dist/

@@ -1,0 +1,39 @@
+/* Store screenshots are always light, whatever the Mac's appearance. */
+:root:root {
+  --paper: #fbfbfd; --sheet: #ffffff; --ink: #1d2660; --ink-soft: #5b6390; --rule: #e1e4f0;
+  --carbon: #3651d4; --on-carbon: #ffffff; --copy: #c3cdff; --copy-wash: #eef1ff;
+  --check: #b7790f; --check-wash: #fff5df; color-scheme: light;
+}
+/* Shared frame for Chrome Web Store screenshots (1280×800). Uses the extension's own tokens. */
+html, body { width: 1280px; height: 800px; overflow: hidden; }
+body.shot { display: grid; grid-template-columns: 400px 1fr; gap: 56px; align-items: center; padding: 0 64px; box-sizing: border-box; }
+.pitch .mark { margin-bottom: 28px; }
+.pitch h1 { font-size: 46px; line-height: 1.08; letter-spacing: -0.025em; }
+.pitch p { margin-top: 18px; font-size: 19px; line-height: 1.5; color: var(--ink-soft); max-width: 30ch; }
+.pitch ul { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+.pitch li { display: flex; gap: 10px; align-items: baseline; }
+.pitch li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--carbon); transform: translateY(-2px); }
+
+/* A plain browser sheet holding the application form */
+.sheet { position: relative; height: 680px; background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 16px; overflow: hidden; }
+.addr { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1.5px solid var(--rule); font-size: 13px; color: var(--ink-soft); }
+.addr span { background: var(--paper); border-radius: 8px; padding: 5px 12px; flex: 1; }
+.form { padding: 18px 32px; width: 390px; display: grid; grid-template-columns: 1fr; gap: 10px 24px; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1f2430; }
+.form h2 { grid-column: 1 / -1; font: 700 20px/1.2 -apple-system, "Helvetica Neue", Arial, sans-serif; margin: 0 0 2px; color: #1f2430; }
+.q { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; }
+.q.wide { grid-column: 1 / -1; }
+.a { font-weight: 400; font-size: 14px; border: 1px solid #c9ccd6; border-radius: 6px; padding: 8px 10px; background: #fff; min-height: 18px; }
+.a.sel::after { content: "▾"; float: right; color: #888; }
+.solid { outline: 2px solid #3651d4; outline-offset: 2px; }
+.dashed { outline: 2px dashed #d4930f; outline-offset: 2px; }
+.ring { outline: 3px solid #1d2660; outline-offset: 4px; }
+.a.empty { color: #9aa0ad; }
+.row2 { display: grid; grid-template-columns: 170px 1fr; gap: 8px; }
+
+/* The popup, floating over the page like the real toolbar popup */
+.float { position: absolute; top: 76px; right: 24px; width: 336px; background: var(--paper);
+  border: 1.5px solid var(--rule); border-radius: 14px; box-shadow: 0 18px 50px rgba(29, 38, 96, .18); overflow: hidden; }
+.float .popup { width: auto; }
+
+.float .stat span:last-child { white-space: normal; }
+.stat { min-width: 0; }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header class="brand">
+    <svg class="mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect class="copy" x="7" y="7" width="26" height="26" rx="7"/>
+      <rect class="original" x="1" y="1" width="26" height="26" rx="7"/>
+      <path class="tick" d="M8 14.5l4.5 4.5L20.5 10" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <h1>ApplyOnce</h1>
+      <p class="muted">Fill the repetitive stuff. Write the rest.</p>
+    </div>
+  </header>
+
+  <button id="fill" class="stamp">Fill this page</button>
+  <div id="tally" class="tally" hidden>
+    <div class="stat">
+      <span class="dot direct" aria-hidden="true"></span>
+      <b id="nDirect">0</b>
+      <span>Filled directly</span>
+    </div>
+    <div class="stat">
+      <span class="dot context" aria-hidden="true"></span>
+      <b id="nContext">0</b>
+      <span>From context</span>
+    </div>
+    <div class="stat">
+      <span class="dot left" aria-hidden="true"></span>
+      <b id="nLeft">0</b>
+      <span id="leftLabel">Left for you</span>
+    </div>
+  </div>
+  <button id="jump" class="jump" hidden>Go to the first question left</button>
+  <div id="status" class="status" hidden></div>
+
+  <footer class="bar">
+    <label class="toggle">
+      <input type="checkbox" id="autoLearn" role="switch">
+      <span>Remember my answers</span>
+    </label>
+    <div class="tools">
+      <button id="save" class="icon" aria-label="Save answers on this page now" title="Save answers on this page now">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4z"/><path d="M8 4v5h7V4"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg>
+      </button>
+      <button id="manage" class="icon" aria-label="Manage answers" title="Manage answers">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <button id="infoBtn" class="icon" aria-label="How ApplyOnce works" title="How ApplyOnce works" aria-expanded="false" aria-controls="info">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" class="fill"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <div id="info" class="info" hidden>
+    <p><b>Everything stays on this device.</b> Your answers, profile and resume are kept in Chrome on this computer. Nothing is uploaded or shared.</p>
+    <p><b>How remembering works.</b> When you submit or click Next on an application, ApplyOnce saves your answers to that page's questions. The next time any form asks the same thing, in any wording, it fills in for you. Essays, passwords and ID numbers are never saved.</p>
+    <p><b>Save now</b> stores this page's answers without submitting. <b>Manage</b> lets you edit or delete anything.</p>
+    <p id="count" class="muted"></p>
+  </div>
+  <script src="fields.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/applyonce/ui.css"><link rel="stylesheet" href="shot.css">
+<style>
+  .pairs { display: flex; flex-direction: column; gap: 22px; }
+  .pair { background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 16px; padding: 20px 24px; display: grid; grid-template-columns: 1fr 28px 1fr; gap: 18px; align-items: center; }
+  .side { display: flex; flex-direction: column; gap: 8px; font: 600 14px/1.35 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1f2430; }
+  .side small { font: 500 12px var(--font); color: var(--ink-soft); }
+  .side .a { font-weight: 400; }
+  .eq { width: 28px; height: 28px; border-radius: 50%; background: var(--copy-wash); color: var(--carbon); display: grid; place-items: center; font: 700 16px var(--font); }
+</style></head>
+<body class="shot">
+  <div class="pitch">
+    <h1>Answer once. It knows every wording.</h1>
+    <p>ApplyOnce recognizes the same question however it's asked, and works answers out from context.</p>
+    <ul>
+      <li>Your work history decides "Have you worked here?"</li>
+      <li>Your phone number gives the country code</li>
+      <li>Your resume answers education questions</li>
+    </ul>
+  </div>
+  <div class="pairs">
+    <div class="pair">
+      <div class="side"><small>You answered on one application</small>Are you legally authorized to work in the U.S.?<div class="a sel">Yes</div></div>
+      <div class="eq">=</div>
+      <div class="side"><small>Another application asks</small>Can you legally work in the United States?<div class="a sel solid">Yes</div></div>
+    </div>
+    <div class="pair">
+      <div class="side"><small>Your work history</small>Stripe, Airbnb, Google</div>
+      <div class="eq">→</div>
+      <div class="side"><small>Applying to Northwind Robotics</small>Have you ever worked at Northwind or its affiliates?<div class="a sel dashed">No</div></div>
+    </div>
+    <div class="pair">
+      <div class="side"><small>Your phone</small>(415) 555-0134</div>
+      <div class="eq">→</div>
+      <div class="side"><small>The form asks</small>Phone country code<div class="a sel dashed">United States (+1)</div></div>
+    </div>
+    <div class="pair">
+      <div class="side"><small>Your resume</small>B.S., University of California, Berkeley, 2018</div>
+      <div class="eq">→</div>
+      <div class="side"><small>The form asks</small>Highest level of education completed<div class="a sel dashed">Bachelor's Degree</div></div>
+    </div>
+  </div>
+</body></html>

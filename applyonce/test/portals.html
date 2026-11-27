@@ -1,0 +1,322 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Portal mocks</title>
+<style>
+  body { font: 14px system-ui; max-width: 680px; margin: 24px auto; padding: 0 16px; }
+  nav a { margin-right: 10px; }
+  .f { margin: 14px 0; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .select__control { border: 1px solid #999; padding: 6px; display: flex; gap: 6px; min-height: 20px; cursor: pointer; }
+  .select__input { border: 0; outline: 0; min-width: 2px; }
+  .select__menu, .wd-popup, .ab-pop, .sr-pop { border: 1px solid #555; background: #fff; }
+  [role=option] { padding: 4px 8px; cursor: pointer; }
+  [role=option]:hover { background: #eef; }
+  button[aria-pressed=true] { background: #4f46e5; color: #fff; }
+  .wd-popup { position: absolute; z-index: 5; min-width: 200px; }
+  .hidden-list { display: none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#greenhouse">Greenhouse</a><a href="#workday">Workday</a><a href="#ashby">Ashby</a>
+  <a href="#smartrecruiters">SmartRecruiters</a><a href="#lever">Lever</a><a href="#icims">iCIMS</a>
+  <a href="#workday-experience">Workday: My Experience</a><a href="#greenhouse-resume">Greenhouse: resume questions</a>
+</nav>
+<h1 id="title"></h1>
+<form id="app" onsubmit="event.preventDefault()"></form>
+
+<script>
+const portal = location.hash.slice(1) || 'greenhouse';
+document.getElementById('title').textContent = portal;
+const app = document.getElementById('app');
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const add = (html) => app.appendChild(h(html));
+const text = (id, label, extra = '') => add(`<div class="f"><label for="${id}">${label}</label><input id="${id}" ${extra}></div>`);
+
+// ---- Greenhouse: React-Select look-alike. Opens ONLY on mouseup of the wrapper
+// (like the live site) or by typing. Hidden decoy country list with role=option.
+function ghSelect(id, label, options) {
+  const f = add(`<div class="f"><label id="${id}-label" for="${id}">${label}</label>
+    <div class="select-shell"><div class="wrap"><div class="select__control"><div class="select__value-container">
+      <div class="select__placeholder">Select...</div>
+      <div class="select__input-container"><input class="select__input" id="${id}" role="combobox" aria-expanded="false" aria-labelledby="${id}-label" value=""></div>
+    </div></div><div class="slot"></div></div>
+    <input aria-hidden="true" tabindex="-1" style="opacity:0;height:1px" value=""></div></div>`);
+  const wrap = f.querySelector('.wrap'), input = f.querySelector('input'), slot = f.querySelector('.slot');
+  const vc = f.querySelector('.select__value-container');
+  let open = false;
+  const render = (filter = '') => {
+    slot.innerHTML = '';
+    if (!open) { input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-controls'); return; }
+    const menu = h(`<div class="select__menu"><div role="listbox" id="react-select-${id}-listbox"></div></div>`);
+    options.filter((o) => o.toLowerCase().includes(filter.toLowerCase())).forEach((o) => {
+      const opt = h(`<div role="option" class="select__option">${o}</div>`);
+      opt.addEventListener('click', () => {
+        vc.querySelector('.select__placeholder')?.remove();
+        vc.querySelector('.select__single-value')?.remove();
+        vc.prepend(h(`<div class="select__single-value">${o}</div>`));
+        input.value = ''; open = false; render();
+      });
+      menu.firstChild.appendChild(opt);
+    });
+    slot.appendChild(menu);
+    input.setAttribute('aria-expanded', 'true');
+    input.setAttribute('aria-controls', `react-select-${id}-listbox`);
+  };
+  wrap.addEventListener('mouseup', (e) => { if (slot.contains(e.target)) return; open = !open; render(); });
+  input.addEventListener('input', () => { open = true; render(input.value); });
+  input.addEventListener('keyup', (e) => { if (e.key === 'Escape') { open = false; render(); } });
+}
+
+// ---- Workday: button[aria-haspopup=listbox] + listbox portaled to <body>.
+function wdSelect(id, label, options) {
+  const f = add(`<div class="f"><label for="${id}">${label}<abbr>*</abbr></label>
+    <button type="button" id="${id}" aria-haspopup="listbox" aria-expanded="false">Select One</button></div>`);
+  const btn = f.querySelector('button');
+  btn.addEventListener('click', () => {
+    document.querySelector('.wd-popup')?.remove();
+    if (btn.getAttribute('aria-expanded') === 'true') { btn.setAttribute('aria-expanded', 'false'); return; }
+    const r = btn.getBoundingClientRect();
+    const pop = h(`<div class="wd-popup"><ul role="listbox"></ul></div>`);
+    pop.style.left = r.left + scrollX + 'px'; pop.style.top = r.bottom + scrollY + 'px';
+    options.forEach((o) => {
+      const li = h(`<li role="option"><div data-automation-id="promptOption">${o}</div></li>`);
+      li.addEventListener('click', () => { btn.textContent = o; btn.setAttribute('aria-expanded', 'false'); pop.remove(); });
+      pop.firstChild.appendChild(li);
+    });
+    document.body.appendChild(pop);
+    btn.setAttribute('aria-expanded', 'true');
+  });
+}
+
+// ---- Ashby: Yes/No toggle buttons + async location autocomplete.
+function abYesNo(id, label) {
+  const f = add(`<div class="f"><label for="${id}">${label}</label>
+    <div class="ashby-application-form-input-yesno"><button type="button" aria-pressed="false" data-option="yes">Yes</button><button type="button" aria-pressed="false" data-option="no">No</button><input type="checkbox" tabindex="-1" name="${id}" style="display:none"></div></div>`);
+  f.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    f.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+}
+const CITIES = ['San Francisco, California, United States', 'San Francisco Bay Area, California, United States', 'San Francisco, Córdoba, Argentina', 'New York, New York, United States'];
+function abLocation() {
+  const f = add(`<div class="f"><label for="_systemfield_location">Location</label>
+    <div><input role="combobox" aria-expanded="false" placeholder="Start typing..." class="ashby-application-form-input-autocomplete"><div class="ab-slot"></div></div></div>`);
+  const input = f.querySelector('input'), slot = f.querySelector('.ab-slot');
+  let t;
+  input.addEventListener('input', () => {
+    clearTimeout(t); slot.innerHTML = ''; input.setAttribute('aria-expanded', 'false');
+    if (!input.value) return;
+    t = setTimeout(() => { // async results
+      const pop = h(`<div class="ab-pop" role="listbox"></div>`);
+      CITIES.filter((c) => c.toLowerCase().startsWith(input.value.toLowerCase().slice(0, 5))).forEach((c) => {
+        const o = h(`<div role="option">${c}</div>`);
+        o.addEventListener('click', () => { input.value = c; slot.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); });
+        pop.appendChild(o);
+      });
+      slot.appendChild(pop); input.setAttribute('aria-expanded', 'true');
+    }, 400);
+  });
+}
+
+// ---- SmartRecruiters: everything inside open shadow roots.
+class SrField extends HTMLElement {
+  connectedCallback() {
+    const s = this.attachShadow({ mode: 'open' });
+    const id = 'i' + Math.random().toString(36).slice(2);
+    s.innerHTML = `<label for="${id}">${this.getAttribute('label')}</label><input id="${id}" type="${this.getAttribute('type') || 'text'}" autocomplete="${this.getAttribute('ac') || ''}">`;
+  }
+}
+class SrAutocomplete extends HTMLElement {
+  connectedCallback() {
+    const s = this.attachShadow({ mode: 'open' });
+    s.innerHTML = `<label for="c">${this.getAttribute('label')}</label><input id="c" role="combobox" aria-expanded="false" aria-controls="lb"><div id="lb" role="listbox" style="display:none"></div>`;
+    const input = s.getElementById('c'), lb = s.getElementById('lb');
+    input.addEventListener('input', () => {
+      lb.innerHTML = '';
+      CITIES.filter((c) => input.value && c.toLowerCase().startsWith(input.value.toLowerCase().slice(0, 5))).forEach((c) => {
+        const o = document.createElement('div'); o.setAttribute('role', 'option'); o.textContent = c;
+        o.addEventListener('click', () => { input.value = c; lb.style.display = 'none'; input.setAttribute('aria-expanded', 'false'); });
+        lb.appendChild(o);
+      });
+      lb.style.display = lb.children.length ? 'block' : 'none';
+      input.setAttribute('aria-expanded', String(!!lb.children.length));
+    });
+  }
+}
+class SrDropzone extends HTMLElement {
+  connectedCallback() {
+    const s = this.attachShadow({ mode: 'open' });
+    s.innerHTML = `<div><label for="f">Choose a file or drop it here</label><input id="f" type="file" style="display:none"><div class="name"></div></div>`;
+    s.getElementById('f').addEventListener('change', (e) => { s.querySelector('.name').textContent = e.target.files[0]?.name || ''; window.__srUploaded = (window.__srUploaded || []).concat(this.id); });
+  }
+}
+customElements.define('sr-field', SrField);
+customElements.define('sr-autocomplete', SrAutocomplete);
+customElements.define('sr-dropzone', SrDropzone);
+
+window.__uploads = [];
+document.addEventListener('change', (e) => { const t = e.composedPath()[0]; if (t.type === 'file') window.__uploads.push((t.id || t.name || t.getAttribute('data-automation-id')) + ':' + (t.files[0]?.name)); }, true);
+
+if (portal === 'greenhouse') {
+  text('first_name', 'First Name*'); text('last_name', 'Last Name*'); text('email', 'Email*');
+  ghSelect('country', 'Country*', ['Canada', 'Mexico', 'United States']);
+  text('phone', 'Phone*', 'type="tel"');
+  add(`<ul class="hidden-list" role="listbox"><li role="option">United States+1</li><li role="option">Yes</li></ul>`);
+  add(`<div class="f"><div>Resume/CV*</div><div><button type="button">Attach</button><input type="file" id="resume" class="visually-hidden" style="display:none" accept=".pdf,.doc,.docx"></div></div>`);
+  add(`<div class="f"><div>Cover Letter</div><div><button type="button">Attach</button><input type="file" id="cover_letter" style="display:none"></div></div>`);
+  text('q1', 'LinkedIn Profile');
+  ghSelect('q2', 'Are you legally authorized to work in the United States?*', ['Yes', 'No']);
+  ghSelect('q3', 'Will you now or in the future require visa sponsorship?*', ['Yes', 'No']);
+  ghSelect('veteran_status', 'Veteran Status', ['I am a protected veteran', 'I am not a protected veteran', "I don't wish to answer"]);
+}
+if (portal === 'workday') {
+  add(`<section><h3>Resume/CV</h3><div data-automation-id="file-upload-drop-zone"><p>Drop file here</p><button type="button">Select files</button><input type="file" data-automation-id="file-upload-input-ref" style="display:none" multiple></div></section>`);
+  text('wd-first', 'Given Name(s)*', 'data-automation-id="legalNameSection_firstName"');
+  text('wd-last', 'Family Name*', 'data-automation-id="legalNameSection_lastName"');
+  wdSelect('wd-country', 'Country', ['Canada', 'United States of America', 'United Kingdom']);
+  text('wd-email', 'Email Address*');
+  wdSelect('wd-auth', 'Are you legally authorized to work in the United States?', ['Yes', 'No']);
+  wdSelect('wd-gov', 'Have you ever been employed by the U.S. government?', ['Yes', 'No']);
+  add(`<div class="f"><div id="wd-prev-l">Will you now or in the future require visa sponsorship?</div>
+    <div role="radiogroup" aria-labelledby="wd-prev-l"><label><input type="radio" name="spons" value="1">Yes</label><label><input type="radio" name="spons" value="0">No</label></div></div>`);
+}
+if (portal === 'ashby') {
+  add(`<div class="f"><div>Autofill from resume</div><p>Upload your resume here to autofill key application fields.</p><input type="file"></div>`);
+  text('_systemfield_name', 'Full Name');
+  text('_systemfield_email', 'Email', 'type="email"');
+  abLocation();
+  add(`<div class="f"><label for="_systemfield_resume">Resume</label><input type="file" id="_systemfield_resume" style="display:none"></div>`);
+  abYesNo('q-auth', 'Are you legally authorized to work in the United States?');
+  abYesNo('q-spons', 'Will you now or in the future require visa sponsorship?');
+}
+if (portal === 'smartrecruiters') {
+  add(`<div class="f"><div>Easy Apply</div><div>Choose an option to autocomplete your application.</div><sr-dropzone id="easy"></sr-dropzone><div>or Apply With Indeed</div></div>`);
+  add(`<sr-field label="First name*" ac="given-name"></sr-field>`);
+  add(`<sr-field label="Last name*" ac="family-name"></sr-field>`);
+  add(`<sr-field label="Email*" type="email" ac="email"></sr-field>`);
+  add(`<sr-field label="Confirm your email*" type="email" ac="email"></sr-field>`);
+  add(`<sr-autocomplete label="City"></sr-autocomplete>`);
+  add(`<div class="f"><div>Resume</div><sr-dropzone id="resume-dz"></sr-dropzone></div>`);
+}
+if (portal === 'lever') {
+  add(`<div class="f"><label>Resume/CV ✱ <input type="file" id="resume-upload-input" name="resume" style="display:none"></label></div>`);
+  add(`<div class="f"><label>Full name ✱ <input name="name"></label></div>`);
+  add(`<div class="f"><label>Email ✱ <input type="email" name="email"></label></div>`);
+  add(`<div class="f"><label>Current location ✱ <input id="location-input" name="location"></label></div>`);
+  add(`<div class="f"><label>LinkedIn URL <input name="urls[LinkedIn]"></label></div>`);
+  add(`<div class="f"><div>Are you legally authorized to work in the United States?</div><label><input type="radio" name="cards[a][field0]" value="Yes">Yes</label><label><input type="radio" name="cards[a][field0]" value="No">No</label></div>`);
+}
+if (portal === 'icims') {
+  text('icims-first', 'First Name'); text('icims-last', 'Last Name'); text('icims-email', 'Email');
+  // select2-enhanced native select (the real <select> is hidden)
+  add(`<div class="f"><label for="icims-auth">Are you legally authorized to work in the United States?</label>
+    <select id="icims-auth" style="display:none"><option value="">— Make a Selection —</option><option value="1">Yes</option><option value="0">No</option></select>
+    <span class="select2-container">— Make a Selection —</span></div>`);
+  add(`<div class="f"><label for="icims-gov">Have you ever worked for the U.S. government?</label><select id="icims-gov"><option value="">— Make a Selection —</option><option>Yes</option><option>No</option></select></div>`);
+  add(`<div class="f"><label for="icims-resume">Upload your Resume</label><input type="file" id="icims-resume"></div>`);
+}
+
+if (portal === 'workday-experience') {
+  // Workday "My Experience": sections start empty; "Add" creates an entry.
+  const sec = (title, kind) => {
+    const s = add(`<section class="f" data-kind="${kind}"><h3>${title}</h3><div class="entries"></div><button type="button" class="add">Add</button></section>`);
+    let n = 0;
+    s.querySelector('.add').addEventListener('click', () => {
+      n++;
+      const id = kind + n;
+      const box = h(`<div class="entry" style="border:1px solid #ccc;padding:8px;margin:8px 0"><h4>${title} ${n}</h4></div>`);
+      s.querySelector('.entries').appendChild(box);
+      const field = (html) => box.appendChild(h(html));
+      if (kind === 'work') {
+        field(`<div class="f"><label for="${id}-title">Job Title*</label><input id="${id}-title"></div>`);
+        field(`<div class="f"><label for="${id}-company">Company*</label><input id="${id}-company"></div>`);
+        field(`<div class="f"><label for="${id}-loc">Location</label><input id="${id}-loc"></div>`);
+        field(`<div class="f"><label><input type="checkbox" id="${id}-cur">I currently work here</label></div>`);
+      } else {
+        field(`<div class="f"><label for="${id}-school">School or University*</label><input id="${id}-school"></div>`);
+        const dwrap = box.appendChild(h(`<div class="f"><label for="${id}-degree">Degree*</label><button type="button" id="${id}-degree" aria-haspopup="listbox" aria-expanded="false">Select One</button></div>`));
+        const btn = dwrap.querySelector('button');
+        btn.addEventListener('click', () => {
+          document.querySelector('.wd-popup')?.remove();
+          const r = btn.getBoundingClientRect();
+          const pop = h(`<div class="wd-popup"><ul role="listbox"></ul></div>`);
+          pop.style.left = r.left + scrollX + 'px'; pop.style.top = r.bottom + scrollY + 'px';
+          ['High School or Equivalent', "Associate's Degree", "Bachelor's Degree", "Master's Degree", 'Doctorate'].forEach((o) => {
+            const li = h(`<li role="option">${o}</li>`);
+            li.addEventListener('click', () => { btn.textContent = o; btn.setAttribute('aria-expanded', 'false'); pop.remove(); });
+            pop.firstChild.appendChild(li);
+          });
+          document.body.appendChild(pop); btn.setAttribute('aria-expanded', 'true');
+        });
+        field(`<div class="f"><label for="${id}-field">Field of Study</label><input id="${id}-field"></div>`);
+        field(`<div class="f"><label for="${id}-gpa">Overall Result (GPA)</label><input id="${id}-gpa"></div>`);
+      }
+      for (const side of ['From', 'To']) {
+        field(`<div class="f"><label>${side}</label><div class="dateInputWrapper"><input aria-label="Month" size="2" id="${id}-${side}-m"> / <input aria-label="Year" size="4" id="${id}-${side}-y"></div></div>`);
+      }
+      if (kind === 'work') field(`<div class="f"><label for="${id}-desc">Role Description</label><textarea id="${id}-desc" rows="3" cols="60"></textarea></div>`);
+    });
+  };
+  sec('Work Experience', 'work');
+  sec('Education', 'edu');
+  add(`<section class="f"><h3>Websites</h3><button type="button">Add</button></section>`);
+}
+if (portal === 'greenhouse-resume') {
+  text('first_name', 'First Name*'); text('last_name', 'Last Name*'); text('email', 'Email*');
+  text('cur_co', 'Current Company'); text('cur_title', 'Current Title');
+  add(`<div class="f"><label for="lvl">What is your highest level of education?</label><select id="lvl"><option value="">Select...</option><option>High School</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option></select></div>`);
+  add(`<div class="f"><label for="yoe">Years of experience</label><select id="yoe"><option value="">Select...</option><option>0-2 years</option><option>3-5 years</option><option>6-9 years</option><option>10+ years</option></select></div>`);
+  add(`<fieldset class="f education"><legend>Education</legend>
+     <div class="f"><label for="sch">School</label><input id="sch"></div>
+     <div id="deg-wrap"></div><div id="disc-wrap"></div>
+     <div class="f"><label for="sm">Start date month</label><select id="sm"><option value="">Month</option>${['January','February','March','April','May','June','July','August','September','October','November','December'].map(m=>`<option>${m}</option>`).join('')}</select></div>
+     <div class="f"><label for="sy">Start date year</label><input id="sy" placeholder="YYYY"></div>
+     <div class="f"><label for="em">End date month</label><select id="em"><option value="">Month</option>${['January','February','March','April','May','June','July','August','September','October','November','December'].map(m=>`<option>${m}</option>`).join('')}</select></div>
+     <div class="f"><label for="ey">End date year</label><input id="ey" placeholder="YYYY"></div>
+   </fieldset>`);
+  // Degree & discipline as React-Select look-alikes inside the education block
+  const edu = app.querySelector('.education');
+  const keep = app.lastElementChild;
+  ghSelect('degree', 'Degree', ["High School", "Associate's Degree", "Bachelor's Degree", "Master's Degree", 'Doctor of Philosophy (Ph.D.)']);
+  edu.querySelector('#deg-wrap').appendChild(app.lastElementChild);
+  ghSelect('discipline', 'Discipline', ['Computer Science', 'Electrical Engineering and Computer Science', 'Psychology', 'Mathematics']);
+  edu.querySelector('#disc-wrap').appendChild(app.lastElementChild);
+  text('gpa1', 'GPA');
+}
+add(`<button type="submit">Submit</button>`);
+</script>
+<script src="chrome-shim.js"></script>
+<script src="../fields.js"></script>
+<script src="../resume.js"></script>
+<script src="../smarts.js"></script>
+<script src="../background.js"></script>
+<script src="../content.js"></script>
+<script>
+// Seed the in-memory store as if you'd used ApplyOnce before.
+// Upload a real sample resume through the same path the manage page uses.
+window.__uploadResume = async (file = 'a-chrome.pdf') => {
+  const blob = await (await fetch('resumes/' + file, { cache: 'reload' })).blob();
+  const dataUrl = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+  await chrome.storage.local.set({ applyonce_resume: { name: file, type: blob.type, size: blob.size, dataUrl, updatedAt: Date.now() } });
+  for (let i = 0; i < 50 && !window.__mem.applyonce_resume_data; i++) await new Promise((r) => setTimeout(r, 100));
+  return window.__mem.applyonce_resume_data;
+};
+window.__seed = () => chrome.storage.local.set({
+  applyonce: {
+    settings: { autoLearn: true },
+    profile: { firstName: 'Jordan', lastName: 'Rivera', email: 'jordan@example.com', phone: '555-123-4567',
+      linkedin: 'linkedin.com/in/jordan', location: 'San Francisco, CA', country: 'United States' },
+    answers: {
+      'are you legally authorized to work in the united states': { question: 'Are you legally authorized to work in the United States?', value: 'Yes', kind: 'radio' },
+      'will you now or in the future require visa sponsorship': { question: 'Will you now or in the future require visa sponsorship?', value: 'No', kind: 'radio' },
+      'have you ever worked for the u s government': { question: 'Have you ever worked for the U.S. government?', value: 'No', kind: 'select' },
+      'veteran status': { question: 'Veteran Status', value: 'I am not a protected veteran', kind: 'select' },
+    },
+  },
+  applyonce_resume: { name: 'Jordan_Rivera_Resume.pdf', type: 'application/pdf', size: 9, updatedAt: Date.now(), dataUrl: 'data:application/pdf;base64,JVBERi0xLjQKJQ==' },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/applyonce/ui.css"><link rel="stylesheet" href="shot.css">
+<style>
+  .sheet { height: 690px; }
+  iframe { border: 0; width: 1100px; height: 1150px; transform: scale(.68); transform-origin: 0 0; }
+</style></head>
+<body class="shot">
+  <div class="pitch">
+    <h1>Your resume fills whole sections.</h1>
+    <p>Upload it once. ApplyOnce reads it on your computer and fills work history, education, degree, GPA and dates, even clicking Workday's Add buttons for you.</p>
+    <ul>
+      <li>PDF or Word</li>
+      <li>Check and edit anything it read</li>
+      <li>Attached to every Resume / CV field</li>
+    </ul>
+  </div>
+  <div class="sheet"><iframe id="f" src="/applyonce/test/manage.html#a-chrome.pdf"></iframe></div>
+  <script>
+    // Once the sample resume is read, show the "From your resume" section.
+    const f = document.getElementById('f');
+    f.addEventListener('load', () => setTimeout(() => {
+      const d = f.contentDocument;
+      d.documentElement.style.scrollBehavior = 'auto';
+      const sec = d.getElementById('detailsSection');
+      if (sec) f.contentWindow.scrollTo(0, sec.offsetTop - 20);
+    }, 1500));
+  </script>
+</body></html>

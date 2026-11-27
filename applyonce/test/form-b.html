@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Test application B</title>
+<style>body{font:14px system-ui;max-width:640px;margin:24px auto;padding:0 16px} .f{margin:12px 0}</style>
+</head>
+<body>
+<h1>Globex — Product Engineer (differently worded)</h1>
+<div id="root"></div>
+<script>
+  // Simulates a React-controlled form: values only "stick" via input events.
+  const state = {};
+  const root = document.getElementById('root');
+  root.innerHTML = `
+    <div class="f"><label for="a">Legal first name</label><input id="a" autocomplete="given-name"></div>
+    <div class="f"><label for="b">Family name</label><input id="b"></div>
+    <div class="f"><label for="n">Full name</label><input id="n"></div>
+    <div class="f"><label for="e">E-mail address</label><input id="e"></div>
+    <div class="f"><label for="auth">Are you legally authorized to work in the U.S.?</label>
+      <select id="auth"><option value="">--</option><option value="y">Yes, I am authorized</option><option value="n">No</option></select></div>
+    <div class="f"><label for="gov2">Have you ever been employed by the U.S. government?</label><input id="gov2"></div>
+    <div class="f"><label for="notauth">Are you NOT legally authorized to work in the United States?</label>
+      <select id="notauth"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+    <div class="f"><label for="ref">Reference name</label><input id="ref"></div>
+  `;
+  root.querySelectorAll('input,select').forEach((el) => el.addEventListener('input', () => { state[el.id] = el.value; }));
+  window.__state = state;
+</script>
+<script src="chrome-shim.js"></script>
+<script src="../fields.js"></script>
+<script src="../smarts.js"></script>
+<script src="../background.js"></script>
+<script src="../content.js"></script>
+</body>
+</html>

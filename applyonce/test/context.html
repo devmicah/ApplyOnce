@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Job Application for Software Engineer at XPENG</title>
+<meta property="og:site_name" content="XPENG">
+<style>body{font:14px system-ui;max-width:680px;margin:24px auto;padding:0 16px}.f{margin:12px 0}label,.q{display:block;font-weight:600;margin-bottom:4px}button[aria-pressed=true]{background:#4f46e5;color:#fff}</style>
+</head>
+<body>
+<h1>XPENG — Software Engineer (context &amp; paraphrase test)</h1>
+<form id="app" onsubmit="event.preventDefault()">
+  <div class="f"><label for="fn">First Name</label><input id="fn"></div>
+  <div class="f phone"><label for="ph">Phone</label>
+    <select id="phcc" aria-label="Country"><option value="">Country</option><option>Canada (+1)</option><option>India (+91)</option><option>United States (+1)</option></select>
+    <input id="ph" type="tel"></div>
+  <div class="f"><label for="pcc">Phone country code</label><input id="pcc"></div>
+  <div class="f"><label for="ctry">Country of residence</label><select id="ctry"><option value="">Select...</option><option>Canada</option><option>United States of America</option></select></div>
+  <div class="f"><label for="st">State</label><select id="st"><option value="">Select...</option><option>Minnesota</option><option>Wisconsin</option></select></div>
+
+  <fieldset class="f"><legend>Have you ever worked at XPENG or any of its affiliates?</legend>
+    <label><input type="radio" name="xp" value="y">Yes</label><label><input type="radio" name="xp" value="n">No</label></fieldset>
+  <div class="f"><label for="us">Have you ever worked for us before?</label><select id="us"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="glx">Have you previously been employed by Globex Corporation?</label><select id="glx"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><div class="q" id="ini-q">Are you a current or former employee of Initech?</div>
+    <div role="group" aria-labelledby="ini-q"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></div>
+  <div class="f"><label for="meta">Have you worked at Facebook in the past?</label><select id="meta"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+
+  <div class="f"><label for="auth">Can you legally work in the United States?</label><select id="auth"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="auth2">Are you authorized to work in the US without the need for visa sponsorship?</label><select id="auth2"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="spon">Will you require employer sponsorship for an H-1B visa?</label><select id="spon"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="not">Are you NOT legally authorized to work in the United States?</label><select id="not"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="gov">Have you been employed by the federal government?</label><select id="gov"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="src">How did you hear about this position?</label><select id="src"><option value="">--</option><option>LinkedIn</option><option>Indeed</option><option>Referral</option></select></div>
+
+  <div class="f"><label for="emp">Are you currently employed?</label><select id="emp"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="stu">Are you currently enrolled as a student?</label><select id="stu"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="lvl">Highest level of education completed</label><select id="lvl"><option value="">--</option><option>High School</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option></select></div>
+  <div class="f"><label for="age">Are you 18 years of age or older?</label><select id="age"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="rx">Do you have experience with React and TypeScript?</label><select id="rx"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="kt">Do you have experience with Kotlin?</label><select id="kt"><option value="">--</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label for="dev">Phone device type</label><select id="dev"><option value="">--</option><option>Home</option><option>Mobile</option><option>Work</option></select></div>
+  <button type="submit">Submit</button>
+</form>
+<script>document.querySelectorAll('[role=group] button').forEach((b) => b.addEventListener('click', () => b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))));</script>
+<script src="chrome-shim.js"></script>
+<script src="../fields.js"></script>
+<script src="../resume.js"></script>
+<script src="../smarts.js"></script>
+<script src="../background.js"></script>
+<script src="../content.js"></script>
+<script>
+// Fictional applicant: answers learned on OTHER applications, worded differently.
+window.__seed = () => chrome.storage.local.set({
+  applyonce: { settings: { autoLearn: true },
+    profile: { firstName: 'Alex', phone: '612-555-0199', location: 'Minneapolis, MN' },
+    answers: {
+      'are you legally authorized to work in the u s': { question: 'Are you legally authorized to work in the U.S.?', value: 'Yes', kind: 'radio', updatedAt: 1 },
+      'will you now or in the future require visa sponsorship': { question: 'Will you now or in the future require visa sponsorship?', value: 'No', kind: 'radio', updatedAt: 1 },
+      'have you ever worked for the u s government': { question: 'Have you ever worked for the U.S. government?', value: 'No', kind: 'select', updatedAt: 1 },
+      'how did you hear about us': { question: 'How did you hear about us?', value: 'LinkedIn', kind: 'select', updatedAt: 1 },
+      'have you ever worked for figma before as an employee or a contractor': { question: 'Have you ever worked for Figma before…', value: 'Yes', kind: 'select', updatedAt: 1 },
+    } },
+  applyonce_resume_data: { status: 'ok', contact: {}, skills: ['TypeScript', 'React', 'Python'],
+    experience: [
+      { title: 'Software Engineer', company: 'Initech', location: 'Minneapolis, MN', start: '06/2024', end: '', current: true, description: '• Built React dashboards' },
+      { title: 'Engineering Intern', company: 'Globex Corporation', location: 'Remote', start: '05/2023', end: '08/2023', current: false, description: '' },
+      { title: 'Designer', company: 'Figma', location: 'Remote', start: '01/2022', end: '12/2022', current: false, description: '' }],
+    education: [
+      { school: 'State University', degree: 'B.S. in Computer Science', level: "Bachelor's", field: 'Computer Science', start: '09/2024', end: '05/2027', gpa: '3.9' },
+      { school: 'Metro Community College', degree: 'A.A.S. in IT', level: "Associate's", field: 'IT', start: '09/2022', end: '05/2024', gpa: '3.8' }] },
+});
+</script>
+</body>
+</html>
