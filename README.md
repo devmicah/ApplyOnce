@@ -33,3 +33,7 @@ Full usage and how it works: [applyonce/README.md](applyonce/README.md).
 ```bash
 mkdir -p dist && cd applyonce && zip -rq -X ../dist/applyonce-$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])").zip . -x 'test/*' 'README.md' '*.DS_Store'
 ```
+
+## License
+
+[MIT](LICENSE). You're free to use, change and share this code, as long as the copyright notice comes along.
