@@ -137,6 +137,18 @@ $('autoLearn').addEventListener('change', async (e) => {
   await chrome.storage.local.set({ [KEY]: d });
 });
 
+$('people').addEventListener('click', async () => {
+  try {
+    const tab = await activeTab();
+    const target = { tabId: tab.id };
+    await chrome.scripting.executeScript({ target, files: ['fields.js', 'smarts.js', 'connect.js'] });
+    await chrome.scripting.executeScript({ target, func: () => window.__applyOnceConnect && window.__applyOnceConnect.open() });
+    window.close();
+  } catch (e) {
+    show(e.message || String(e), 'err');
+  }
+});
+
 $('manage').addEventListener('click', () => chrome.runtime.openOptionsPage());
 
 $('infoBtn').addEventListener('click', () => {

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ApplyOnce",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Autofills the repetitive parts of job applications, attaches your resume, and learns new answers each time you submit.",
   "permissions": [
     "storage",
@@ -14,6 +14,18 @@
   "background": {
     "service_worker": "background.js"
   },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/*"
+      ],
+      "js": [
+        "fields.js",
+        "connect.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "ApplyOnce",

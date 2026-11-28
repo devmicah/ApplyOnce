@@ -251,5 +251,8 @@ chrome.storage.onChanged.addListener(async (changes) => {
   }
 });
 
-function render() { renderProfile(); renderAnswers(); renderResume(); loadDetails(); }
+function renderSettings() { $('connectButton').checked = data.settings.connectButton !== false; }
+$('connectButton').addEventListener('change', (e) => update((d) => { d.settings.connectButton = e.target.checked; }));
+
+function render() { renderProfile(); renderSettings(); renderAnswers(); renderResume(); loadDetails(); }
 loadData().then((d) => { data = d; render(); });

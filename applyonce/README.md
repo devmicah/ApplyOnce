@@ -138,12 +138,24 @@ If nothing matches, the menu is closed and the field is left empty.
 - **Never remembers** company-specific essays ("Why do you want to work at…"), answers over 300 characters, or date/signature fields.
 - **Skips ambiguous fields.** If the same question appears twice on a page (such as "Company" in each job-history block), it's neither learned nor filled.
 
+## Find connections
+
+The best applications come with a message to someone on the team. On a LinkedIn job posting, ApplyOnce adds a **Find connections** button under **Easy Apply**. On any other job page, click the **people icon** in the popup. The panel lists:
+
+- **On this posting:** the people LinkedIn already shows under "Meet the hiring team", with their profile links.
+- **Warmest first:** your 1st-degree connections at the company, friends of friends, alumni from the schools on your resume, and people who also worked at your past employers.
+- **People who hire for this:** university recruiters (for early-career roles), recruiters, likely hiring managers, and people doing the job now.
+- **A short opener:** a message under LinkedIn's 300-character connection-note limit, written from the role, the company and your resume. **Copy note** next to a person adds their first name.
+
+Each item opens **LinkedIn's own search** in a new tab, filtered to the company when the posting links to its LinkedIn page. ApplyOnce never runs searches or collects profiles itself. Automated scraping breaks LinkedIn's terms and can get your account restricted, and opening links can't. The company and role in the panel are editable, so you can fix a misread name. You can hide the LinkedIn button from **Manage answers → Connections**.
+
 ## Known limits
 
 - **Workday's "How did you hear about us?" picker** has categories and a search box. It isn't filled yet.
 - **Workday date fields** are split into month, day, and year boxes. They aren't filled yet.
 - **Repeating sections other than work history and education** (references, websites) are skipped on purpose.
 - **Two-column resume layouts** can mix up reading order. Check the **From your resume** section after uploading.
+- **LinkedIn changes its page layout often.** If the button can't find the Apply button, it floats in the bottom-right corner instead. If the hiring team isn't listed, the search links still work.
 - **A site's own resume parser** (Lever, Ashby) may fill some fields itself after your resume is attached. ApplyOnce never overwrites those.
 
 ## Files
@@ -159,6 +171,8 @@ If nothing matches, the menu is closed and the field is left empty.
 | `test/resumes/`, `test/parse-resume.mjs` | Sample resumes. Run `node test/parse-resume.mjs test/resumes/a-chrome.pdf` to see what's read from any file, including your own. |
 | `test/context.html`, `test/intents.mjs` | Context and paraphrase tests (fictional applicant applying to XPENG), plus the wording checker |
 | `test/manage.html`, `test/portals.html#workday-experience`, `#greenhouse-resume` | Manage page harness, plus Work Experience and Education mocks |
+| `connect.js` | Find connections: reads the posting, builds LinkedIn searches and an opener. Runs on linkedin.com; elsewhere it's injected when you click the people icon |
+| `test/linkedin.html` | A mock LinkedIn posting with a hiring team |
 | `popup.*` | The toolbar popup |
 | `options.*` | Manage answers page: resume, profile, learned answers, backup |
 | `test/form-a.html`, `test/form-b.html` | Learning, paraphrase, and safety tests |

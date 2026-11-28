@@ -27,6 +27,8 @@ Passwords, Social Security or other government ID numbers, bank or payment card 
 
 ApplyOnce only reads or fills a web page after you click **Fill this page** on it. After that, it watches for you to submit the form on that page so it can remember your answers. You can turn this off with the **Remember my answers** switch.
 
+On LinkedIn job postings, ApplyOnce adds a **Find connections** button. When you click it, it reads the company, job title, and the hiring team LinkedIn shows on that posting, and builds links to LinkedIn's own people search. Nothing it reads is stored or sent anywhere. ApplyOnce doesn't run searches, visit profiles, or collect anyone's information. You can hide the button from the **Manage answers** page.
+
 ## Your control
 
 From the **Manage answers** page you can view, edit, export, or delete any stored answer, your profile, or your resume. **Delete everything** removes it all. Uninstalling the extension also removes all stored data.
