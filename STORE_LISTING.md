@@ -33,9 +33,8 @@ Everything below goes into the Chrome Web Store Developer Dashboard. Copy each b
 > • Works answers out from context. Asked "Have you ever worked at [company]?", it checks your work history. Asked for your phone's country code, it reads it from your number.
 > • Reads your resume to fill work experience, education, degree, GPA, and years of experience.
 >
-> FIND SOMEONE TO MESSAGE
-> • On a LinkedIn job posting, click Find connections to see the hiring team, your connections and fellow alumni at the company, and the recruiters who hire for the role.
-> • Get a short, ready-to-send opener written from your resume.
+> FIND YOUR WAY IN
+> • On a LinkedIn job posting, click Find connections to see who you already know at the company, who can introduce you to someone there, the hiring team, and its recruiters, with photos, job titles, and mutual connections.
 >
 > WORKS WHERE YOU APPLY
 > Greenhouse, Lever, Ashby, Workday, SmartRecruiters, iCIMS, and most other application forms, including custom dropdowns and resume uploads.
@@ -84,7 +83,7 @@ The images use a fictional applicant (Jordan Rivera) and company. To change one,
 | `storage` | Saves the user's answers, profile, resume, and settings locally in Chrome so they can be reused on future applications. |
 | `unlimitedStorage` | The user's resume file (PDF or Word, up to 5 MB) is stored locally so it can be attached to applications. That can go over the default local storage quota. |
 | `scripting` | When the user clicks "Fill this page", the extension injects its form-filling script into the current tab. Nothing is injected into application pages until the user clicks. |
-| Host permission `<all_urls>` | Job applications are hosted on thousands of different domains (company career sites, Greenhouse, Lever, Workday, Ashby, iCIMS and others). They're often embedded in iframes from a different domain than the page, so the extension needs access to fill a form wherever the user is applying. It only runs on a page after the user clicks "Fill this page" there. The one exception is linkedin.com, where a content script adds a "Find connections" button to job postings. It reads the posting's company, title and hiring team only when the user clicks the button, and builds links to LinkedIn's own search. It never makes requests to LinkedIn or collects profile data. |
+| Host permission `<all_urls>` | Job applications are hosted on thousands of different domains (company career sites, Greenhouse, Lever, Workday, Ashby, iCIMS and others). They're often embedded in iframes from a different domain than the page, so the extension needs access to fill a form wherever the user is applying. It only runs on a page after the user clicks "Fill this page" there. The one exception is linkedin.com, where a content script adds a "Find connections" button to job postings. When the user clicks it, the extension runs a few LinkedIn people searches as the signed-in user and shows the results. Results are held in memory for up to 10 minutes and never stored or transmitted. |
 
 **Remote code:** No. I do not use remote code. (All JavaScript ships in the package; there is no eval and no external scripts.)
 
@@ -92,7 +91,7 @@ The images use a fictional applicant (Jordan Rivera) and company. To change one,
 - ☑ Personally identifiable information (name, email, phone, address)
 - ☑ Location (city, state, country the user enters)
 - ☑ Personal communications? **No**
-- ☑ Website content: the questions on application forms are read to match answers, and a LinkedIn posting's company, title and hiring team are read to build search links. Neither is stored or sent. **Check this one.**
+- ☑ Website content: the questions on application forms are read to match answers, and LinkedIn search results (names, photos, job titles, mutual connections) are read to show people at the company when the user clicks Find connections. None of it is stored or sent. **Check this one.**
 - Health, financial/payment, authentication, web history, and user activity: **No**
 
 Certify all three:

@@ -137,12 +137,22 @@ $('autoLearn').addEventListener('change', async (e) => {
   await chrome.storage.local.set({ [KEY]: d });
 });
 
+// Find connections. On LinkedIn the panel opens in the page. On other job
+// sites, read the company here and open the panel in a new LinkedIn tab.
 $('people').addEventListener('click', async () => {
   try {
     const tab = await activeTab();
     const target = { tabId: tab.id };
     await chrome.scripting.executeScript({ target, files: ['fields.js', 'smarts.js', 'connect.js'] });
-    await chrome.scripting.executeScript({ target, func: () => window.__applyOnceConnect && window.__applyOnceConnect.open() });
+    if (/(^|\.)linkedin\.com$/.test(new URL(tab.url).hostname)) {
+      await chrome.scripting.executeScript({ target, func: () => window.__applyOnceConnect && window.__applyOnceConnect.open() });
+      window.close();
+      return;
+    }
+    const [{ result: job }] = await chrome.scripting.executeScript({ target, func: () => window.__applyOnceConnect && window.__applyOnceConnect.readJob() });
+    if (!job || !job.company) { show("Couldn't tell which company this job is at.", 'err'); return; }
+    const hash = encodeURIComponent(JSON.stringify({ company: job.company, title: job.title }));
+    await chrome.tabs.create({ url: `https://www.linkedin.com/jobs/#applyonce-find=${hash}`, index: tab.index + 1 });
     window.close();
   } catch (e) {
     show(e.message || String(e), 'err');

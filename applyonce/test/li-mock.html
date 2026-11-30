@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Stand-in for LinkedIn pages loaded by connect.js in test mode (?p=<LinkedIn path>).
+     Markup follows LinkedIn's search result cards: photo link, name with a hidden
+     "View … profile", degree badge, headline, location, mutual-connection insight.
+     Everyone here is fictional. -->
+<html><head><meta charset="utf-8"><title>LinkedIn mock</title>
+<style>
+  body { font: 14px/1.4 -apple-system, system-ui, sans-serif; margin: 0; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px); white-space: nowrap; }
+  li { list-style: none; display: flex; gap: 12px; padding: 12px; border-bottom: 1px solid #eee; }
+  img { width: 56px; height: 56px; border-radius: 50%; }
+</style></head>
+<body>
+<!-- the company page embeds its number the way LinkedIn's does -->
+<code hidden>{"entityUrn":"urn:li:fsd_company:4242","objectUrn":"urn:li:company:4242"} urn:li:fsd_company:4242 urn:li:fsd_company:9999</code>
+<main><p>Loading…</p></main>
+<script>
+  const P = new URLSearchParams(location.search).get('p') || '';
+  const url = new URL(P, 'https://www.linkedin.com');
+  const q = url.searchParams;
+  const av = (name, color) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" fill="${color}"/><text x="28" y="35" font-family="sans-serif" font-size="20" fill="#fff" text-anchor="middle">${name.split(' ').map((w) => w[0]).join('')}</text></svg>`);
+  const P_ = {
+    priya: ['priya-natarajan-example', 'Priya Natarajan', '1st', 'Senior Software Engineer at Northwind Robotics', '#6b5bd2'],
+    diego: ['diego-alvarez-example', 'Diego Alvarez', '1st', 'Product Manager at Northwind Robotics', '#d2785b'],
+    mei: ['mei-tanaka-example', 'Mei Tanaka', '2nd', 'Software Engineer II, Fleet Autonomy at Northwind Robotics', '#3c9a76', '<a href="/in/priya-natarajan-example/">Priya Natarajan</a> is a mutual connection'],
+    omar: ['omar-haddad-example', 'Omar Haddad', '2nd', 'Staff Engineer · Robotics Platform', '#2f6fb0', '<a href="/in/diego-alvarez-example/">Diego Alvarez</a> and 3 other mutual connections'],
+    lena: ['lena-park-example', 'Lena Park', '2nd', 'Technical Recruiter at Northwind Robotics | Hiring engineers', '#b0477a', '<a href="/in/priya-natarajan-example/">Priya Natarajan</a> and <a href="/in/diego-alvarez-example/">Diego Alvarez</a> are mutual connections'],
+    sam: ['sam-okafor-example', 'Sam Okafor', '3rd+', 'University Recruiter at Northwind Robotics', '#8a6d1f'],
+    jonah: ['jonah-reyes-example', 'Jonah Reyes', '3rd+', 'Robotics Engineer at Northwind Robotics', '#555'],
+  };
+  const card = ([slug, name, deg, headline, color, insight]) => `
+    <li class="reusable-search__result-container"><div class="entity-result">
+      <a href="/in/${slug}/?miniProfileUrn=urn"><img src="${av(name, color)}" alt="${name}"></a>
+      <div>
+        <div class="t-roman"><span class="entity-result__title-text"><a href="/in/${slug}/?miniProfileUrn=urn"><span dir="ltr"><span aria-hidden="true">${name}</span><span class="visually-hidden">View ${name}’s profile</span></span></a></span>
+          <span class="entity-result__badge"><span aria-hidden="true"> • ${deg}</span><span class="visually-hidden">${deg} degree connection</span></span></div>
+        <div class="entity-result__primary-subtitle">${headline}</div>
+        <div class="entity-result__secondary-subtitle">Seattle, WA</div>
+        ${insight ? `<div class="entity-result__insights">${insight}</div>` : ''}
+      </div>
+      <button>${deg === '1st' ? 'Message' : 'Connect'}</button>
+    </div></li>`;
+  const member = `<li><div><a href="/search/results/people/headless"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></a><span>LinkedIn Member</span><div>Engineer at Northwind Robotics</div></div></li>`;
+
+  let html = '<p>No results found</p>';
+  if (url.pathname.startsWith('/search/results/companies')) {
+    html = `<ul><li><a href="/company/${q.get('keywords').toLowerCase().replace(/\W+/g, '-')}-corp/">${q.get('keywords')}</a><div>Software Development</div></li><li><a href="/company/other-co/">Other Co</a></li></ul>`;
+  } else if (url.pathname.startsWith('/search/results/people') && q.get('currentCompany') === '["4242"]') {
+    const net = q.get('network'), kw = (q.get('keywords') || '').toLowerCase();
+    let ids = [];
+    if (net === '["F"]') ids = ['priya', 'diego'];
+    else if (net === '["S"]') ids = ['mei', 'omar', 'lena'];
+    else if (kw.includes('recruiter')) ids = ['sam', 'lena'];
+    else if (kw.includes('cascade state')) ids = ['mei', 'jonah'];
+    if (ids.length) html = `<ul class="reusable-search__entity-result-list">${ids.map((k) => card(P_[k])).join('')}${net === '["S"]' ? member : ''}</ul>`;
+  }
+  // Results arrive after a moment, like LinkedIn's app rendering them.
+  setTimeout(() => { document.querySelector('main').innerHTML = html; }, 700);
+</script>
+</body></html>

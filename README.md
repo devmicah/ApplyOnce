@@ -7,7 +7,7 @@ A Chrome extension that fills the repetitive parts of job applications, attaches
 - Fills profile details, work authorization, sponsorship, demographic and work-history questions.
 - Recognizes the same question in different wording, and works answers out from context, like your phone's country code or whether you've worked at the company you're applying to.
 - Reads your resume (PDF or Word) on your computer to fill work experience and education sections.
-- Finds people to reach out to about a role: the hiring team on a LinkedIn posting, your connections and fellow alumni at the company, and its recruiters, plus a short opener to send.
+- Finds people you already know at the company you're applying to, and people they can introduce you to, right from a LinkedIn job posting.
 - Works on Greenhouse, Lever, Ashby, Workday, SmartRecruiters, iCIMS and most other forms.
 - No servers, accounts or tracking. See [PRIVACY.md](PRIVACY.md).
 

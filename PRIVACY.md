@@ -27,7 +27,7 @@ Passwords, Social Security or other government ID numbers, bank or payment card 
 
 ApplyOnce only reads or fills a web page after you click **Fill this page** on it. After that, it watches for you to submit the form on that page so it can remember your answers. You can turn this off with the **Remember my answers** switch.
 
-On LinkedIn job postings, ApplyOnce adds a **Find connections** button. When you click it, it reads the company, job title, and the hiring team LinkedIn shows on that posting, and builds links to LinkedIn's own people search. Nothing it reads is stored or sent anywhere. ApplyOnce doesn't run searches, visit profiles, or collect anyone's information. You can hide the button from the **Manage answers** page.
+On LinkedIn job postings, ApplyOnce adds a **Find connections** button (on other job sites, the people icon in the popup opens a LinkedIn tab). When you click it, ApplyOnce reads the company, job title, and hiring team on the posting, then runs a few LinkedIn people searches in the background, signed in as you: your connections at that company, people your connections know there, its recruiters, and alumni of the school on your resume. It shows you the names, photos, job titles, and mutual connections LinkedIn returns. These results are kept only in that tab's memory for up to 10 minutes. They are never saved to disk or sent anywhere. Searches run only when you click. You can hide the button from the **Manage answers** page.
 
 ## Your control
 

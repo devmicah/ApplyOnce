@@ -140,14 +140,18 @@ If nothing matches, the menu is closed and the field is left empty.
 
 ## Find connections
 
-The best applications come with a message to someone on the team. On a LinkedIn job posting, ApplyOnce adds a **Find connections** button under **Easy Apply**. On any other job page, click the **people icon** in the popup. The panel lists:
+The best way into a company is through someone you know. On a LinkedIn job posting, ApplyOnce adds a **Find connections** button under **Apply**. On any other job page, click the **people icon** in the popup. It opens a LinkedIn tab and shows the panel there.
 
-- **On this posting:** the people LinkedIn already shows under "Meet the hiring team", with their profile links.
-- **Warmest first:** your 1st-degree connections at the company, friends of friends, alumni from the schools on your resume, and people who also worked at your past employers.
-- **People who hire for this:** university recruiters (for early-career roles), recruiters, likely hiring managers, and people doing the job now.
-- **A short opener:** a message under LinkedIn's 300-character connection-note limit, written from the role, the company and your resume. **Copy note** next to a person adds their first name.
+When you click, ApplyOnce runs a few LinkedIn people searches in the background, signed in as you, and lists the people it finds, best way in first:
 
-Each item opens **LinkedIn's own search** in a new tab, filtered to the company when the posting links to its LinkedIn page. ApplyOnce never runs searches or collects profiles itself. Automated scraping breaks LinkedIn's terms and can get your account restricted, and opening links can't. The company and role in the panel are editable, so you can fix a misread name. You can hide the LinkedIn button from **Manage answers → Connections**.
+1. **People you already know:** your 1st-degree connections at the company. Ask them for a referral.
+2. **The hiring team:** whoever posted the job, and the team LinkedIn shows on the posting.
+3. **Warm intros:** 2nd-degree people at the company, with the connection who can introduce you ("Priya Natarajan can introduce you").
+4. **Recruiters** (university recruiters for early-career roles) and **alumni** of the school on your resume.
+
+Each person shows their photo, job title, how they relate to the company and to you, and the one thing worth knowing. Names link to their profiles.
+
+It runs four LinkedIn page loads per click, two at a time, and only when you click. Results stay in the tab's memory for 10 minutes so reopening the panel is instant. Nothing is saved or sent anywhere. LinkedIn's terms don't allow automated access, so keep it to the jobs you're actually applying for. You can hide the LinkedIn button from **Manage answers → Connections**.
 
 ## Known limits
 
@@ -155,7 +159,7 @@ Each item opens **LinkedIn's own search** in a new tab, filtered to the company 
 - **Workday date fields** are split into month, day, and year boxes. They aren't filled yet.
 - **Repeating sections other than work history and education** (references, websites) are skipped on purpose.
 - **Two-column resume layouts** can mix up reading order. Check the **From your resume** section after uploading.
-- **LinkedIn changes its page layout often.** If the button can't find the Apply button, it floats in the bottom-right corner instead. If the hiring team isn't listed, the search links still work.
+- **LinkedIn changes its page layout often.** If the button can't find the Apply button, it floats in the bottom-right corner instead. If the searches stop returning people after a LinkedIn update, **See all on LinkedIn** in the panel still opens the company's people.
 - **A site's own resume parser** (Lever, Ashby) may fill some fields itself after your resume is attached. ApplyOnce never overwrites those.
 
 ## Files
@@ -171,8 +175,8 @@ Each item opens **LinkedIn's own search** in a new tab, filtered to the company 
 | `test/resumes/`, `test/parse-resume.mjs` | Sample resumes. Run `node test/parse-resume.mjs test/resumes/a-chrome.pdf` to see what's read from any file, including your own. |
 | `test/context.html`, `test/intents.mjs` | Context and paraphrase tests (fictional applicant applying to XPENG), plus the wording checker |
 | `test/manage.html`, `test/portals.html#workday-experience`, `#greenhouse-resume` | Manage page harness, plus Work Experience and Education mocks |
-| `connect.js` | Find connections: reads the posting, builds LinkedIn searches and an opener. Runs on linkedin.com; elsewhere it's injected when you click the people icon |
-| `test/linkedin.html` | A mock LinkedIn posting with a hiring team |
+| `connect.js` | Find connections: reads the posting, runs LinkedIn people searches in hidden frames, and ranks who you know. Runs on linkedin.com |
+| `test/linkedin.html`, `test/li-mock.html` | A mock LinkedIn posting with a hiring team, and mock LinkedIn search results (fictional people) |
 | `popup.*` | The toolbar popup |
 | `options.*` | Manage answers page: resume, profile, learned answers, backup |
 | `test/form-a.html`, `test/form-b.html` | Learning, paraphrase, and safety tests |
